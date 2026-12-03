@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+    :root {
+        --papel: #f5ecd9;
+        --papel-claro: #fffaf0;
+        --tinta: #30271f;
+        --rojo: #a52a25;
+        --oro: #b18a45;
+        --jade: #365c4b;
+    }
+
+    /* ===== ALERTA ESTILO CHINO ===== */
+
+    .alerta-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 20px;
+        background: rgba(48, 39, 31, 0.65);
+        backdrop-filter: blur(3px);
+    }
+
+    .alerta-overlay[hidden] {
+        display: none !important;
+    }
+
+    .alerta-caja {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        padding: 28px 24px;
+
+        text-align: center;
+        color: var(--tinta);
+        background: var(--papel);
+
+        border: 4px double var(--oro);
+        box-shadow: 0 12px 35px #0005;
+
+        font-family: 'Noto Serif SC', 'SimSun', serif;
+
+        animation: aparecerAlerta 0.25s ease-out;
+    }
+
+    .alerta-decoracion {
+        color: var(--rojo);
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .alerta-caja h2 {
+        margin: 10px 0;
+        color: var(--rojo);
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .alerta-separador {
+        margin: 12px 0;
+        color: var(--oro);
+        letter-spacing: 3px;
+    }
+
+    .alerta-caja p {
+        margin: 20px 0 25px;
+        font-size: 17px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .alerta-caja button {
+        min-width: 150px;
+        padding: 12px 24px;
+
+        color: white;
+        background: var(--rojo);
+        border: 2px solid var(--oro);
+
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .alerta-caja button:hover {
+        background: var(--jade);
+    }
+
+    .alerta-caja button:focus-visible {
+        outline: 3px solid var(--jade);
+        outline-offset: 4px;
+    }
+
+    @keyframes aparecerAlerta {
+        from {
+            opacity: 0;
+            transform: translateY(-12px) scale(0.97);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .alerta-caja {
+            padding: 24px 18px;
+        }
+
+        .alerta-caja h2 {
+            font-size: 21px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .alerta-caja {
+            animation: none;
+        }
+    }
+
+
+    /* ===== GENERAL ===== */
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 25px 15px;
+        min-height: 100vh;
+        background: #e5d7bb;
+        color: var(--tinta);
+        font-family: 'Noto Serif SC', 'SimSun', serif;
+        line-height: 1.8;
+    }
+
+    /* ===== SELECTOR DE EJERCICIOS ===== */
+
+    .cabecera {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 25px;
+    }
+
+    .cabecera details {
+        width: 100%;
+        max-width: 400px;
+        padding: 12px 18px;
+        background: var(--papel);
+        border: 1px solid var(--oro);
+        border-left: 4px solid var(--rojo);
+    }
+
+    .cabecera summary {
+        color: var(--rojo);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    #formEjerciciosAceptados fieldset {
+        margin-top: 12px;
+        border: 1px solid var(--oro);
+    }
+
+    #formEjerciciosAceptados ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    #formEjerciciosAceptados li {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+    }
+
+    input[type="checkbox"] {
+        accent-color: var(--rojo);
+        cursor: pointer;
+    }
+
+    /* ===== PANEL PRINCIPAL ===== */
+
+    .mainDiv {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+
+        background: var(--papel);
+        border: 3px double var(--oro);
+        box-shadow: 0 8px 24px #36241120;
+    }
+
+    #tituloEj {
+        width: 100%;
+        padding-bottom: 12px;
+        text-align: center;
+        color: var(--rojo);
+        font-size: 28px;
+        font-weight: 700;
+        border-bottom: 2px solid var(--oro);
+    }
+
+    /* ===== ENUNCIADO ===== */
+
+    .enunciado {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+
+        width: 100%;
+        padding: 22px;
+
+        text-align: center;
+        background: var(--papel-claro);
+        border: 1px solid var(--oro);
+    }
+
+    #txtEnunciado {
+        width: 100%;
+        height: auto;
+        text-align: center;
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* ===== ÁREA DE HANZIWRITER ===== */
+
+
+    #hzEnunciado {
+        padding: 15px;
+        display: flex;
+        flex-direction: row;
+
+        background: #fffdf7;
+        border: 3px solid var(--jade);
+        border-radius: 6px;
+        box-shadow: inset 0 0 0 4px #365c4b18;
+
+        overflow: visible;
+    }
+
+    /* No recortar ni deformar el carácter */
+
+    #hzEnunciado svg {
+        overflow: visible;
+    }
+
+    #hzEnunciado.oculto {
+        display: none;
+    }
+
+    /* ===== RESPUESTAS ===== */
+
+    .respuesta {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    /* No establecer display para los botones aquí:
+   así se conserva el control de visibilidad del JavaScript */
+
+    .respuesta button {
+        width: auto;
+        height: auto;
+        padding: 0;
+
+        color: var(--rojo);
+        background: var(--papel-claro);
+        border: 2px solid var(--oro);
+        border-radius: 4px;
+
+        font: 700 20px inherit;
+        padding: 30px;
+        cursor: pointer;
+    }
+
+    .respuesta button:hover {
+        color: white;
+        background: var(--rojo);
+        border-color: var(--rojo);
+    }
+
+    #rsptTXT {
+        width: auto;
+        min-width: 150px;
+        max-width: 100%;
+        height: auto;
+        padding: 8px 12px;
+
+        font-family: inherit;
+        font-size: 16px;
+
+        color: var(--tinta);
+        background: var(--papel-claro);
+        border: 2px solid var(--jade);
+        border-radius: 4px;
+    }
+
+    /* ===== CORREGIR Y SIGUIENTE ===== */
+
+    .botones {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .botones button {
+        min-width: 145px;
+        padding: 12px 22px;
+
+        color: white;
+        background: var(--jade);
+        border: 1px solid var(--oro);
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    .botones button:first-child {
+        background: var(--rojo);
+    }
+
+    .botones button:hover {
+        filter: brightness(.88);
+    }
+
+    /* ===== MÓVILES ===== */
+
+    @media (max-width: 600px) {
+        body {
+            padding: 12px 8px;
+        }
+
+        .mainDiv {
+            padding: 18px 12px;
+        }
+
+        #tituloEj {
+            font-size: 23px;
+        }
+
+        .enunciado {
+            padding: 12px;
+        }
+
+        #hzEnunciado {
+            min-height: 280px;
+            padding: 8px;
+        }
+
+        #hzEnunciado[hidden] {
+            display: none !important;
+        }
+
+        .respuesta button {
+            width: 46px;
+            height: 46px;
+        }
+
+        #rsptTXT {
+            flex-basis: 100%;
+            max-width: none;
+        }
+
+        .botones {
+            flex-direction: column;
+        }
+
+        .botones button {
+            width: 100%;
+        }
+    }
+</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+<script src="./palabras.js"></script>
+<script>
+    var writer;
+    var correcto;
+    var eleccion;
+    var ejElegido;
+    window.onload = function () {
+        main();
+    };
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+
+        const alerta = document.getElementById('alertaChina');
+
+        if (alerta && !alerta.hidden) {
+            e.preventDefault();
+            document.getElementById('alertaAceptar').click();
+            return;
+        }
+
+        e.preventDefault();
+        solucion();
+        main();
+    });
+
+    function main() {
+
+        reset();
+
+
+
+        var ejPosibles = getEjerciciosPosibles();
+        ejElegido = parseInt(ejPosibles[Math.floor(Math.random() * ejPosibles.length)]);
+
+
+
+        const keys = Object.keys(palabrasValidas);
+        const keyAleatoria = keys[Math.floor(Math.random() * keys.length)];
+
+        const palabra = palabrasValidas[keyAleatoria];
+        switch (ejElegido) {
+            case 1:
+                //Elegir el tono correcto
+                ej1(keyAleatoria, palabra['pinyin'], palabra['significado'])
+                break;
+            case 2:
+                //Significado
+                ej2(keyAleatoria, palabra['pinyin'], palabra['significado'])
+                break;
+            case 3:
+                //Escribir  
+                ej3(keyAleatoria, palabra['pinyin'], palabra['significado'])
+                break;
+            case 4:
+                //ELegir HZ
+                ej4(keyAleatoria, palabra['pinyin'], palabra['significado'])
+                break;
+        }
+    }
+
+    function getEjerciciosPosibles() {
+        var form = document.getElementById("formEjerciciosAceptados")
+        var formData = new FormData(form);
+        var ejValidos = [];
+        for (var pair of formData.entries()) {
+            ejValidos.push(pair[1]);
+        }
+        return ejValidos;
+    }
+
+    function reset() {
+        let idsEliminar = ["txtEnunciado", "hzEnunciado", "rsptBTN1", "rsptBTN2", "rsptBTN3", "rsptBTN4", "rsptTXT"];
+        var obj;
+        for (var i of idsEliminar.entries()) {
+            obj = document.getElementById(i[1]);
+            obj.innerText = "";
+            obj.hidden = false;
+        }
+        document.getElementById("rsptTXT").value = "";
+        document.getElementById("hzEnunciado").style.border = "0.4px solid black";
+        return;
+    }
+
+    function getTono(str) {
+
+        const tonos = [
+            "āēīōū",
+            "áéíóú",
+            "ǎěǐǒǔ",
+            "àèìòù"
+        ];
+
+        for (var ch of str) {
+            for (var tonoIdx in tonos) {
+                if (tonos[tonoIdx].includes(ch)) {
+                    return ++tonoIdx;
+                }
+            }
+        }
+        return 0
+    }
+    function setEleccion(e) {
+        eleccion = e
+        for (let i = 1; i <= 4; i++) {
+            var boton = document.getElementById(`rsptBTN${i}`);
+            boton.style.backgroundColor = "white";
+        }
+        boton = document.getElementById(`rsptBTN${eleccion}`);
+        boton.style.backgroundColor = "grey";
+
+    }
+    function siguiente() {
+        solucion()
+        main()
+    }
+    function solucion() {
+        switch (ejElegido) {
+            case 1:
+                if (eleccion == correcto) {
+                    alertFancy("Buen trabajo", "Correcto")
+                }
+                else {
+                    alertFancy("Error");
+                }
+                break;
+
+            case 2:
+                console.log(correcto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(" "));
+
+                const correctoNormalizado = correcto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+                const respuestaNormalizada = document.getElementById("rsptTXT").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().split(/\s+/);
+
+                if (respuestaNormalizada.some(palabra => palabra !== "" && correctoNormalizado.includes(palabra))) {
+                    alertFancy("Correcto", `${correcto}` );
+                }
+                else {
+                    alertFancy(`El significado es: ${correcto}`, "Incorrecto");
+                }
+                break;
+            case 3:
+                main();
+                break;
+            case 4:
+
+                if (eleccion == correcto) {
+                    alertFancy("Buen trabajo", "Correcto")
+                }
+                else {
+                    alertFancy("Vuelve a intentarlo", "Incorrecto")
+                }
+                break;
+
+        }
+    }
+
+    function ej1(hanzi, pinyin, significado) {
+        document.getElementById("tituloEj").textContent = "Elige el tono correcto";
+        document.getElementById("rsptTXT").hidden = true;
+        const tonos = ["ˉ", "´", "ˇ", "`"]
+        for (let i = 1; i <= 4; i++) {
+            const boton = document.getElementById(`rsptBTN${i}`);
+
+            boton.textContent = tonos[i - 1];
+            boton.style.color = "#FFFFFF";
+            boton.style.fontWeight = "bold";
+            boton.style.fontSize = "20px";
+            boton.style.color = "black";
+        }
+
+        let pinyinSinTono;
+        if (pinyin.includes(" ")) {
+            const opcionesPinyin = pinyin.split(" ")
+            do {
+                const n = Math.floor(Math.random() * opcionesPinyin.length);
+                elegidoPinyin = opcionesPinyin[n];
+            } while (getTono(elegidoPinyin) == 0);
+            correcto = getTono(pinyin);
+            pinyin = pinyin.replace(elegidoPinyin, elegidoPinyin.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))
+        }
+        else {
+            correcto = getTono(pinyin);
+        }
+
+        for (let i = 0; i < hanzi.split("").length; i++) {
+            writer = HanziWriter.create('hzEnunciado', hanzi.split("")[i], {
+                width: 100,
+                height: 100,
+                padding: 5
+            });
+        }
+        if (!pinyin.includes(" ")) {
+            const sinTonos = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            pinyinSinTono = sinTonos(pinyin);
+        }
+        else {
+            pinyinSinTono = pinyin
+        }
+        document.getElementById("txtEnunciado").textContent = pinyinSinTono;
+
+    }
+
+    function ej2(hanzi, pinyin, significado) {
+        document.getElementById("tituloEj").textContent = "Escribe el significado";
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`rsptBTN${i}`).hidden = true;
+        }
+
+        const tipo = Math.floor(Math.random() * 2);
+        if (tipo) {
+            document.getElementById("hzEnunciado").classList.remove("oculto");
+            for (let i = 0; i < hanzi.split("").length; i++) {
+                writer = HanziWriter.create('hzEnunciado', hanzi.split("")[i], {
+                    width: 100,
+                    height: 100,
+                    padding: 5
+                });
+            }
+        }
+        else {
+            document.getElementById("hzEnunciado").classList.add("oculto");
+            document.getElementById("hzEnunciado").hidden = true;
+            document.getElementById("hzEnunciado").style.border = "";
+            document.getElementById(`txtEnunciado`).innerText = pinyin;
+        }
+        correcto = significado;
+    }
+
+    function ej3(hanzi, pinyin, significado) {
+        document.getElementById("tituloEj").textContent = "Escribe el pinyin";
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`rsptBTN${i}`).hidden = true;
+        }
+        document.getElementById("rsptTXT").hidden = true;
+
+        document.getElementById("txtEnunciado").innerText = pinyin;
+        for (let i = 0; i < pinyin.split(" ").length; i++) {
+            writer = HanziWriter.create('hzEnunciado', hanzi.split("")[i], {
+                width: 150,
+                height: 150,
+                showCharacter: false,
+                showOutline: false,
+                showHintAfterMisses: 1,
+                highlightOnComplete: true,
+                padding: 5
+            });
+            writer.quiz({
+
+            });
+        }
+    }
+    function ej4(hanzi, pinyin, significado) {
+        document.getElementById("tituloEj").textContent = "Elige el hanzi correcto";
+
+        document.getElementById("rsptTXT").hidden = true;
+        document.getElementById("hzEnunciado").classList.add("oculto");
+
+        const tipo = Math.floor(Math.random() * 2);
+        if (tipo) {
+            document.getElementById("txtEnunciado").innerText = pinyin;
+        }
+        else {
+            document.getElementById("txtEnunciado").innerText = significado;
+        }
+        var opciones = [];
+        const idxCorrecto = Math.floor(Math.random() * 4 + 1);
+        correcto = idxCorrecto;
+        opciones.push(hanzi)
+        for (let i = 0; i < hanzi.split("").length; i++) {
+            writer = HanziWriter.create(`rsptBTN${idxCorrecto}`, hanzi.split("")[i], {
+                width: 100,
+                height: 100,
+                padding: 5
+            });
+        }
+        for (let i = 1; i <= 4; i++) {
+            var hanziPH;
+            do {
+                var keys = Object.keys(palabrasValidas);
+                hanziPH = keys[Math.floor(Math.random() * keys.length)];
+
+            } while (hanziPH == hanzi && opciones.includes(hanziPH))
+            opciones.push(hanziPH)
+            if (i != idxCorrecto) {
+                for (let j = 0; j < hanziPH.split("").length; j++) {
+                    writer = HanziWriter.create(`rsptBTN${i}`, hanziPH.split("")[j], {
+                        width: 100,
+                        height: 100,
+                        padding: 5
+                    });
+                }
+            }
+        }
+    }
+
+    function alertFancy(mensaje, titulo) {
+        const overlay = document.getElementById("alertaChina");
+        const tituloEl = document.getElementById("alertaTitulo");
+        const mensajeEl = document.getElementById("alertaMensaje");
+        const boton = document.getElementById("alertaAceptar");
+
+        tituloEl.textContent = titulo;
+        mensajeEl.textContent = String(mensaje);
+
+        overlay.hidden = false;
+        boton.focus();
+
+        function cerrar() {
+            overlay.hidden = true;
+            boton.removeEventListener("click", cerrar);
+            document.removeEventListener("keydown", teclaEscape);
+        }
+
+        function teclaEscape(evento) {
+            if (evento.key === "Escape") {
+                cerrar();
+            }
+        }
+
+        boton.addEventListener("click", cerrar);
+        document.addEventListener("keydown", teclaEscape);
+    }
+
+</script>
+<html>
+
+<body>
+    <div class="cabecera">
+        <details>
+            <summary>
+                Elige los ejercicios
+            </summary>
+            <form id="formEjerciciosAceptados">
+                <fieldset>
+                    <legend>
+                        ejercicios
+                    </legend>
+                    <ul>
+                        <li>
+                            <label for="ej1">Elegir el tono correcto</label>
+                            <input type="checkbox" id="ej1" name="ej1" value="1" />
+                        </li>
+                        <li>
+                            <label for="ej2">Escribir el significado</label>
+                            <input type="checkbox" id="ej2" name="ej2" value="2" />
+                        </li>
+                        <li>
+                            <label for="ej3">Escribir el Hanzi</label>
+                            <input type="checkbox" id="ej3" name="ej3" value="3" />
+                        </li>
+                        <li>
+                            <label for="ej4">Elegir Hanzi correcto</label>
+                            <input type="checkbox" id="ej4" name="ej4" value="4" />
+                        </li>
+                    </ul>
+                </fieldset>
+            </form>
+        </details>
+    </div>
+
+    <div class="mainDiv">
+        <div id="tituloEj">
+            Explicacion del ejercicio
+        </div>
+        <div class="enunciado">
+            <div id="txtEnunciado"></div>
+            <div id="hzEnunciado"></div>
+        </div>
+    </div>
+    <div class="respuesta">
+        <button id="rsptBTN1" onclick="setEleccion(1)">1</button>
+        <button id="rsptBTN2" onclick="setEleccion(2)">2</button>
+        <button id="rsptBTN3" onclick="setEleccion(3)">3</button>
+        <button id="rsptBTN4" onclick="setEleccion(4)">4</button>
+        <input id="rsptTXT" type="text" />
+    </div>
+    <div class="botones">
+        <button onclick="solucion()" id="corregirBTN">Corregir</button>
+        <button onclick="siguiente()">Siguiente</button>
+    </div>
+    </div>
+    <div id="alertaChina" class="alerta-overlay" hidden>
+        <div class="alerta-caja" role="alertdialog" aria-modal="true" aria-labelledby="alertaTitulo"
+            aria-describedby="alertaMensaje">
+
+            <div class="alerta-decoracion">❖</div>
+
+            <h2 id="alertaTitulo">公告 · Aviso</h2>
+
+            <div class="alerta-separador">✦ ───── ✦</div>
+
+            <p id="alertaMensaje"></p>
+
+            <button id="alertaAceptar" type="button">
+                Aceptar
+            </button>
+        </div>
+    </div>
+</body>
+
+</html>
+<script src=main()></script>
