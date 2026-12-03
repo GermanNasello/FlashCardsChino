@@ -98,6 +98,7 @@ const palabrasValidas = {
         "significado": "agua"
     }
 };
+```
 Cada entrada contiene tres elementos:
 
 | Elemento | Descripción |
